@@ -1,9 +1,8 @@
 import express from 'express';
+import { getBooks } from '../controllers/books.controllers.js';
 
 const bookRouter = express.Router();
 
-bookRouter.post('/',(req,res) => {
-    res.json(req.body);
-})
+bookRouter.get('/', getBooks);
 
 export default bookRouter;
