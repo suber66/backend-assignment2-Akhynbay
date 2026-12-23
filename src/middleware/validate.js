@@ -1,0 +1,55 @@
+export function requiredValidate(req, res, next) {
+    const {title, author, year, isRead} = req.body;
+    const errs = [];
+    const curr_year = new Date().getFullYear();
+    if (typeof title != "string" || title.trim() == "") {
+        errs.push("tittle must be a non empty string");
+    }
+    if (typeof author != "string" || author.trim() == "") {
+        errs.push("author must be a non empty string");
+    }
+    if (year !== undefined) {
+        if (typeof year != "number" || year < 1450 || year > curr_year) {
+            errs.push(`year must be a number between 1450 and ${curr_year}`);
+        }
+    }
+    if (isRead !== undefined) {
+        if (typeof isRead != "boolean") {
+            errs.push("isRead must be a boolean");
+        }
+    }
+    if (errs.length > 0) {
+        return res.status(400).json({error: {status: 400, message: "Validation failed", details: errs}});
+    }
+    next();
+}
+
+export function optionalValidate(req, res, next) {
+    const {title, author, year, isRead} = req.body
+    const errs = [];
+    const curr_year = new Date().getFullYear();
+    if (title !== undefined) {
+        if (typeof title != "string" || title.trim() == "") {
+            errs.push("tittle must be a non empty string");
+        }
+    }
+    if (author !== undefined) {
+        if (typeof author != "string" || author.trim() == "") {
+            errs.push("author must be a non empty string");
+        }
+    }
+    if (year !== undefined) {
+        if (typeof year != "number" || year < 1450 || year > curr_year) {
+            errs.push(`year must be a number between 1450 and ${curr_year}`);
+        }
+    }
+    if (isRead !== undefined) {
+        if (typeof isRead != "boolean") {
+            errs.push("isRead must be a boolean");
+        }
+    }
+    if (errs.length > 0) {
+        return res.status(400).json({error: {status: 400, message: "Validation failed", details: errs}});
+    }
+    next();
+}
