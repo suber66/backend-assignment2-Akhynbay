@@ -2,9 +2,11 @@ import express from 'express';
 import bookRouter from './routes/books.routes.js';
 import { methodNotAllowed } from './middleware/notAllowed.js';
 import { logger } from './middleware/logger.js';
+import { requestId } from './middleware/requestId.js';
 
 const app = express();
 
+app.use(requestId);
 app.use(logger);
 app.use(express.json());
 app.use('/api/books', bookRouter);
