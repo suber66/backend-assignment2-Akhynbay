@@ -4,6 +4,7 @@ import { methodNotAllowed } from './middleware/notAllowed.js';
 import { logger } from './middleware/logger.js';
 import { requestId } from './middleware/requestId.js';
 import { pathNotFound } from './middleware/notFound.js';
+import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
@@ -17,4 +18,5 @@ app.route('/')
     })
     .all(methodNotAllowed(['GET']));
 app.use(pathNotFound);
+app.use(errorHandler);
 export default app;
