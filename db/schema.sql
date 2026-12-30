@@ -3,7 +3,7 @@
 BEGIN;
 
 
-CREATE TABLE IF NOT EXISTS "Assignment3".books
+CREATE TABLE IF NOT EXISTS books
 (
     id uuid NOT NULL DEFAULT gen_random_uuid(),
     created_at timestamp with time zone NOT NULL DEFAULT now(),
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS "Assignment3".books
     CONSTRAINT books_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE IF NOT EXISTS "Assignment3".reviews
+CREATE TABLE IF NOT EXISTS reviews
 (
     id uuid NOT NULL DEFAULT gen_random_uuid(),
     book_id uuid NOT NULL,
@@ -24,9 +24,9 @@ CREATE TABLE IF NOT EXISTS "Assignment3".reviews
     CONSTRAINT reviews_pkey PRIMARY KEY (id)
 );
 
-ALTER TABLE IF EXISTS "Assignment3".reviews
+ALTER TABLE IF EXISTS reviews
     ADD CONSTRAINT reviews_book_id_fkey FOREIGN KEY (book_id)
-    REFERENCES "Assignment3".books (id) MATCH SIMPLE
+    REFERENCES books (id) MATCH SIMPLE
     ON UPDATE NO ACTION
     ON DELETE CASCADE;
 

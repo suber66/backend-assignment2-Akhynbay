@@ -9,7 +9,7 @@ app.listen(PORT, () => {
 
 async function testConnection() {
   try {
-    const { rows } = await pool.query('SELECT * FROM "Assignment3".books');
+    const { rows } = await pool.query('SELECT * FROM books LEFT JOIN reviews ON books.id = reviews.book_id');
     return rows;
   } catch (err) {
     console.error('Database connection error:', err.stack);

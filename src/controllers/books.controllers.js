@@ -65,3 +65,11 @@ export async function deleteBook(req, res) {
     await writeFile(newBooks);
     res.status(204).json({data: {}});
 }
+
+//GET /api/books/:id/reviews list all related reviews
+
+//POST /api/books/:id/reviews create new review
+
+//DELETE /api/books/:id/reviews/:relatedId delete review
+
+//GET or POST external API

@@ -1,6 +1,6 @@
 BEGIN;
 
-INSERT INTO "Assignment3".books (id, "createdAt", "updatedAt", title, author, year, "isRead")
+INSERT INTO books (id, created_at, updated_at, title, author, year, is_read)
 VALUES
     ('ea741ee9-137e-4672-a30e-7109187571a8', '2026-12-16T11:43:50.612Z', '2026-12-16T11:43:50.612Z', '1984', 'George Orwell', 1949, false),
     ('42dee999-3391-479d-af43-c5386e0d9a61', '2026-12-16T11:44:14.963Z', '2026-12-16T11:44:14.963Z', 'Jane Eyre', 'Charlotte Brontë', 1847, false),
@@ -9,7 +9,7 @@ VALUES
     ('92702543-eab5-4116-8363-f8d72dc628d9', '2026-12-16T11:47:24.526Z', '2026-12-16T11:47:56.610Z', 'Before the Coffee Gets Cold', 'Toshikazu Kawaguchi', 2015, false)
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO "Assignment3".reviews (id, book_id, rating, comment)
+INSERT INTO reviews (id, book_id, rating, comment)
 VALUES
     -- 1984 (4 reviews)
     ('10000000-0000-4000-8000-000000000001', 'ea741ee9-137e-4672-a30e-7109187571a8', 5, 'Chilling and timeless. The concept of Newspeak still feels eerily relevant.'),
