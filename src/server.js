@@ -7,13 +7,13 @@ app.listen(PORT, () => {
     console.log(`Server is running on ${PORT}`);
 })
 
-async function testConnection() {
-  try {
-    const { rows } = await pool.query('SELECT * FROM books LEFT JOIN reviews ON books.id = reviews.book_id');
-    return rows;
-  } catch (err) {
-    console.error('Database connection error:', err.stack);
-  }
-}
+// async function testConnection() {
+//   try {
+//     const { rows } = await pool.query('SELECT * FROM books LEFT JOIN reviews USING (book_id)');
+//     return rows;
+//   } catch (err) {
+//     console.error('Database connection error:', err.stack);
+//   }
+// }
 
-console.log(await testConnection());
+// console.log(await testConnection());

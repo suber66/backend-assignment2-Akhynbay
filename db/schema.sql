@@ -5,7 +5,7 @@ BEGIN;
 
 CREATE TABLE IF NOT EXISTS books
 (
-    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    book_id uuid NOT NULL DEFAULT gen_random_uuid(),
     created_at timestamp with time zone NOT NULL DEFAULT now(),
     updated_at timestamp with time zone NOT NULL DEFAULT now(),
     title text COLLATE pg_catalog."default" NOT NULL,
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS books
 
 CREATE TABLE IF NOT EXISTS reviews
 (
-    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    review_id uuid NOT NULL DEFAULT gen_random_uuid(),
     book_id uuid NOT NULL,
     rating integer NOT NULL,
     comment text COLLATE pg_catalog."default",

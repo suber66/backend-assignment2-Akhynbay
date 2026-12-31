@@ -1,5 +1,5 @@
 import express from 'express';
-import { createBook, deleteBook, getBookById, getBooks, replaceBook, updateBook } from '../controllers/books.controllers.js';
+import { createBook, createReview, deleteBook, deleteReview, getBookById, getBooks, getReviews, replaceBook, updateBook } from '../controllers/books.controllers.js';
 import { optionalValidate, requiredValidate } from '../middleware/validate.js';
 import { methodNotAllowed } from '../middleware/notAllowed.js';
 
@@ -16,5 +16,14 @@ bookRouter.route('/:id')
     .patch(optionalValidate, updateBook)
     .delete(deleteBook)
     .all(methodNotAllowed(['GET', 'PUT', 'PATCH', 'DELETE']));
+
+bookRouter.route('/:id/reviews')
+    .get(getReviews)
+    .post(createReview)
+    .all(methodNotAllowed(['GET', 'POST']));
+
+bookRouter.route('/:id/reviews/:relatedId')
+    .delete(deleteReview)
+    .all(methodNotAllowed(['DELETE']));
 
 export default bookRouter;
