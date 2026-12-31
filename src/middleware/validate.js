@@ -54,6 +54,23 @@ export function optionalValidate(req, res, next) {
     next();
 }
 
+export function validateReview(req, res, next) {
+    const {rating, comment} = req.body;
+    const errs = [];
+    if (typeof rating != "number" || rating < 1 || rating > 5) {
+        errs.push("rating must be a number between 1 and 5");
+    }
+    if (comment !== undefined) {
+        if (typeof comment != "string") {
+            errs.push("comment must be a string")
+        }
+    }
+    if (errs.length > 0) {
+        return res.status(400).json({error: {status: 400, message: "Validation failed", details: errs}});
+    }
+    next();
+}
+
 export const validateUUID = (paramName) => (req, res, next) => {
     const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     if (!UUID_REGEX.test(req.params[paramName])) {

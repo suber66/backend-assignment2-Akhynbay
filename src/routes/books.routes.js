@@ -1,6 +1,6 @@
 import express from 'express';
 import { createBook, createReview, deleteBook, deleteReview, getBookById, getBooks, getReviews, replaceBook, updateBook } from '../controllers/books.controllers.js';
-import { optionalValidate, requiredValidate, validateUUID } from '../middleware/validate.js';
+import { optionalValidate, requiredValidate, validateReview, validateUUID } from '../middleware/validate.js';
 import { methodNotAllowed } from '../middleware/notAllowed.js';
 
 const bookRouter = express.Router();
@@ -19,7 +19,7 @@ bookRouter.route('/:id')
 
 bookRouter.route('/:id/reviews')
     .get(validateUUID('id'), getReviews)
-    .post(validateUUID('id'), createReview)
+    .post(validateUUID('id'), validateReview, createReview)
     .all(methodNotAllowed(['GET', 'POST']));
 
 bookRouter.route('/:id/reviews/:relatedId')
