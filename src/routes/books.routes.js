@@ -1,6 +1,6 @@
 import express from 'express';
 import { createBook, createReview, deleteBook, deleteReview, getBookById, getBooks, getReviews, replaceBook, updateBook } from '../controllers/books.controllers.js';
-import { optionalValidate, requiredValidate, validateBookId } from '../middleware/validate.js';
+import { optionalValidate, requiredValidate, validateUUID } from '../middleware/validate.js';
 import { methodNotAllowed } from '../middleware/notAllowed.js';
 
 const bookRouter = express.Router();
@@ -11,19 +11,19 @@ bookRouter.route('/')
     .all(methodNotAllowed(['GET', 'POST']));
 
 bookRouter.route('/:id')
-    .get(validateBookId, getBookById)
-    .put(validateBookId, requiredValidate, replaceBook)
-    .patch(validateBookId, optionalValidate, updateBook)
-    .delete(validateBookId, deleteBook)
+    .get(validateUUID('id'), getBookById)
+    .put(validateUUID('id'), requiredValidate, replaceBook)
+    .patch(validateUUID('id'), optionalValidate, updateBook)
+    .delete(validateUUID('id'), deleteBook)
     .all(methodNotAllowed(['GET', 'PUT', 'PATCH', 'DELETE']));
 
 bookRouter.route('/:id/reviews')
-    .get(validateBookId, getReviews)
-    .post(validateBookId, createReview)
+    .get(validateUUID('id'), getReviews)
+    .post(validateUUID('id'), createReview)
     .all(methodNotAllowed(['GET', 'POST']));
 
 bookRouter.route('/:id/reviews/:relatedId')
-    .delete(validateBookId, deleteReview)
+    .delete(validateUUID('id'), validateUUID('relatedId'),  deleteReview)
     .all(methodNotAllowed(['DELETE']));
 
 export default bookRouter;

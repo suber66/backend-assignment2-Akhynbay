@@ -31,18 +31,27 @@ export async function createBook(req, res) {
 //requiredValidate
 export async function replaceBook(req, res) {
     const book = await putBookById(req.body, req.params.id);
+    if (!book) {
+        return res.status(404).json({error: {status: 404, message: "Book not found"}});
+    }
     res.json({data: book});
 }
 
 //optionalValidate
 export async function updateBook(req, res) {
     const book = await updateBookById(req.body, req.params.id);
+    if (!book) {
+        return res.status(404).json({error: {status: 404, message: "Book not found"}});
+    }
     res.json({data: book});
 }
 
 export async function deleteBook(req, res) {
     const id = req.params.id;
-    await deleteBookById(id);
+    const book = await deleteBookById(id);
+    if (!book) {
+        return res.status(404).json({error: {status: 404, message: "Book not found"}});
+    }
     res.status(204).json({data: {}});
 }
 
@@ -51,6 +60,10 @@ export async function getReviews(req, res) {
     const bookId = req.params.id;
     const reviews = await selectReviewsByBookId(bookId);
     const size = reviews.length;
+    if (!reviews || size === 0) {
+        return res.status(404).json({error: {status: 404, message: "Reviews not found"}});
+    }
+
     if (size > 1) {
         return res.json({count: size, data: reviews});
     }
@@ -69,7 +82,10 @@ export async function createReview(req, res) {
 export async function deleteReview(req, res) {
     const id = req.params.id;
     const relatedId = req.params.relatedId;
-    await deleteReviewById(relatedId);
+    const review = await deleteReviewById(relatedId);
+    if (!review) {
+        return res.status(404).json({error: {status: 404, message: "Reviews not found"}});
+    }
     res.status(204).json({data: {}});
 }
 

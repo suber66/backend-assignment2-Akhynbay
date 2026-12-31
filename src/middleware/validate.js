@@ -54,10 +54,10 @@ export function optionalValidate(req, res, next) {
     next();
 }
 
-export function validateBookId(req, res, next) {
+export const validateUUID = (paramName) => (req, res, next) => {
     const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    if (!UUID_REGEX.test(req.params.id)) {
-        return res.status(404).json({error: {status: 404, message: "Book not found"}});
+    if (!UUID_REGEX.test(req.params[paramName])) {
+        return res.status(404).json({error: {status: 404, message: "Not found"}});
     }
     next();
 }

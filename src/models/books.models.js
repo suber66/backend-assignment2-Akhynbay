@@ -22,9 +22,21 @@ export async function writeFile(content) {
     await fs.writeFile(FILE_PATH, JSON.stringify(content, null, 2), 'utf-8');
 }
 
-function mapBook(book, reviews) {
+function mapBook(book, reviews = null) {
     if (!book) {
         return null;
+    }
+    if (!reviews) {
+        return {
+            id: book.book_id,
+            createdAt: book.created_at,
+            updatedAt: book.updated_at,
+            title: book.title,
+            author: book.author,
+            year: book.year,
+            isRead: book.is_read,
+            reviews: [],
+        }
     }
     return {
         id: book.book_id,
@@ -112,7 +124,7 @@ export async function putBookById(body, id) {
     const values = [body.title ?? null, body.author ?? null, body.year ?? null, body.isRead ?? null, id];
     const { rows: book } = await pool.query(query, values);
     const { rows: reviews } = await pool.query(reviewQuery, [id]);
-    return mapBook(book[0], reviews);
+    return mapBook(book[0], []);
 }
 
 // UPDATE book
@@ -127,8 +139,9 @@ export async function updateBookById(body, id) {
 
 // DELETE book
 export async function deleteBookById(id) {
-    const query = `DELETE FROM books WHERE book_id = $1`;
-    await pool.query(query, [id]);
+    const query = `DELETE FROM books WHERE book_id = $1 RETURNING *`;
+    const { rows: book } = await pool.query(query, [id]);
+    return mapBook(book[0]);
 }
 
 // SELECT reviews of certain book
@@ -165,6 +178,7 @@ export async function insertReview(review) {
 
 // DELETE review
 export async function deleteReviewById(id) {
-    const query = `DELETE FROM reviews WHERE review_id = $1`;
-    await pool.query(query, [id]);
+    const query = `DELETE FROM reviews WHERE review_id = $1 RETURNING *`;
+    const { rows: review } = await pool.query(query, [id]);
+    return mapReview(review[0]);
 }
