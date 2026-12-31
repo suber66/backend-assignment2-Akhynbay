@@ -61,7 +61,6 @@ function mapReview(review) {
     }
 }
 
-// SELECT all books with join (with filtering as author)
 export async function selectAllBooks(author) {
     const values = [];
     let where = '';
@@ -82,7 +81,6 @@ export async function selectAllBooks(author) {
     return rows;
 }
 
-// SELECT certain book with join
 export async function selectBookById(id) {
     const bookQuery = `SELECT * FROM books WHERE book_id = $1`;
     const reviewQuery = `SELECT * FROM reviews WHERE book_id = $1`;
@@ -91,7 +89,6 @@ export async function selectBookById(id) {
     return mapBook(book[0], reviews) || null;
 }
 
-// INSERT new book
 export async function insertBook(book) {
     const columnMap = {
         title: 'title',
@@ -117,7 +114,6 @@ export async function insertBook(book) {
     return mapBook(rows[0]);
 }
 
-// PUT book
 export async function putBookById(body, id) {
     const query = `UPDATE books SET title = $1, author = $2, year = $3, is_read = $4, updated_at = NOW() WHERE book_id = $5 RETURNING *`;
     const reviewQuery = `SELECT * FROM reviews WHERE book_id = $1`;
@@ -127,7 +123,6 @@ export async function putBookById(body, id) {
     return mapBook(book[0], []);
 }
 
-// UPDATE book
 export async function updateBookById(body, id) {
     const query = `UPDATE books SET title = COALESCE($1, title), author = COALESCE($2, author), year = COALESCE($3, year), is_read = COALESCE($4, is_read), updated_at = NOW() WHERE book_id = $5 RETURNING *`;
     const reviewQuery = `SELECT * FROM reviews WHERE book_id = $1`;
@@ -137,21 +132,18 @@ export async function updateBookById(body, id) {
     return mapBook(book[0], reviews);
 }
 
-// DELETE book
 export async function deleteBookById(id) {
     const query = `DELETE FROM books WHERE book_id = $1 RETURNING *`;
     const { rows: book } = await pool.query(query, [id]);
     return mapBook(book[0]);
 }
 
-// SELECT reviews of certain book
 export async function selectReviewsByBookId(bookId) {
     const query = `SELECT * FROM reviews WHERE book_id = $1`;
     const { rows } = await pool.query(query, [bookId]);
     return rows.map(mapReview);
 }
 
-// INSERT new review
 export async function insertReview(review) {
     const columnMap = {
         bookId: 'book_id',
@@ -176,7 +168,6 @@ export async function insertReview(review) {
     return mapReview(rows[0]);
 }
 
-// DELETE review
 export async function deleteReviewById(id) {
     const query = `DELETE FROM reviews WHERE review_id = $1 RETURNING *`;
     const { rows: review } = await pool.query(query, [id]);

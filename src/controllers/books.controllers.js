@@ -56,7 +56,6 @@ export async function deleteBook(req, res) {
     res.status(204).json({data: {}});
 }
 
-//GET /api/books/:id/reviews list all related reviews
 export async function getReviews(req, res) {
     const bookId = req.params.id;
     const reviews = await selectReviewsByBookId(bookId);
@@ -71,7 +70,6 @@ export async function getReviews(req, res) {
     res.json({data: reviews});
 }
 
-//POST /api/books/:id/reviews create new review
 export async function createReview(req, res) {
     const review = { bookId: req.params.id, rating: req.body.rating, comment: req.body.comment ?? undefined};
     const result = await insertReview(review);
@@ -79,7 +77,6 @@ export async function createReview(req, res) {
     res.status(201).json({data: result});
 }
 
-//DELETE /api/books/:id/reviews/:relatedId delete review
 export async function deleteReview(req, res) {
     const id = req.params.id;
     const relatedId = req.params.relatedId;
@@ -90,8 +87,6 @@ export async function deleteReview(req, res) {
     res.status(204).json({data: {}});
 }
 
-//GET /api/books/:id/details
-//Returns: First publish year (docs.first_publish_year), number of editions, cover image URL
 export async function getBookDetails(req, res) {
     const id = req.params.id;
     const book = await selectBookById(id);
