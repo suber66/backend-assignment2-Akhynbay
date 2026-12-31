@@ -1,3 +1,4 @@
+import { selectBookById } from '../models/books.model.js';
 import {deleteReviewById, insertReview, selectReviewsByBookId } from '../models/reviews.model.js';
 
 export async function getReviews(req, res) {
@@ -15,6 +16,10 @@ export async function getReviews(req, res) {
 }
 
 export async function createReview(req, res) {
+    const book = await selectBookById(req.params.id);
+    if (!book) {
+        return res.status(404).json({error: {status: 404, message: "Parent not found"}});
+    }
     const review = { bookId: req.params.id, rating: req.body.rating, comment: req.body.comment ?? undefined};
     const result = await insertReview(review);
     res.location(`/api/books/:id/reviews/${result.reviewId}`);

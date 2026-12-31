@@ -225,7 +225,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "abcabc"
+                  "value": "42dee999-3391-479d-af43-c5386e0d9a60"
                 }
               ]
             },
@@ -254,7 +254,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n\t\"title\": \"Before the Coffee Gets Cold\",\n    \"author\": \"Toshikazu Kawaguchi\",\n    \"year\": 2015\n}",
+              "raw": "{\n\t\"title\": \"Example title\",\n    \"author\": \"Example author\",\n    \"year\": 2015\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -372,7 +372,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\": \"Before the Coffee Gets Cold\",\r\n    \"author\": \"Toshikazu Kawaguchi\",\r\n    \"year\": 2015,\r\n    \"isRead\": true\r\n}",
+              "raw": "{\r\n    \"title\": \"Jane Eyre\",\r\n    \"author\": \"Toshikazu Kawaguchi\",\r\n    \"year\": 2015,\r\n    \"isRead\": true\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -394,7 +394,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "92702543-eab5-4116-8363-f8d72dc628d9"
+                  "value": "42dee999-3391-479d-af43-c5386e0d9a60"
                 }
               ]
             }
@@ -408,7 +408,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\": \"Dias Akhynbay\"\r\n}",
+              "raw": "{\r\n    \"title\": \"Jane Eyre\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -457,7 +457,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "ea741ee9-137e-4672-a30e-7109187571a8"
+                  "value": "73945e06-d3f3-483a-8265-3a6e4d4cb552"
                 }
               ]
             }
@@ -478,6 +478,183 @@
               "port": "3000",
               "path": [
                 "asdasdas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Assignment 3",
+      "item": [
+        {
+          "name": "Get Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"title\": \"Example title\",\n    \"author\": \"Example author\",\n    \"year\": 2015\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/reviews",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                ":id",
+                "reviews"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ea741ee9-137e-4672-a30e-7109187571a8"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Post Review",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"rating\": 4,\r\n    \"comment\": \"Some example text\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/reviews",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                ":id",
+                "reviews"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ea741ee9-137e-4672-a30e-7109187571a8"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Review",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/reviews/:relatedId",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                ":id",
+                "reviews",
+                ":relatedId"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "59db21b7-3acd-48a6-9a6c-d7816efa6160"
+                },
+                {
+                  "key": "relatedId",
+                  "value": "d1f0f332-ca7a-41cf-adda-1e11df34198d"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"title\": \"Example title\",\n    \"author\": \"Example author\",\n    \"year\": 2015\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/details",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                ":id",
+                "details"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ea741ee9-137e-4672-a30e-7109187571a8"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/details",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                ":id",
+                "details"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ea741ee9-137e-4672-a30e-7109187571a0"
+                }
               ]
             }
           },

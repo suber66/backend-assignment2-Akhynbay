@@ -18,6 +18,7 @@ bookRouter.route('/:id')
     .all(methodNotAllowed(['GET', 'PUT', 'PATCH', 'DELETE']));
 
 bookRouter.route('/:id/details')
-    .get(getBookDetails);
+    .get(getBookDetails)
+    .all(methodNotAllowed(['GET']));
 
 export default bookRouter;
