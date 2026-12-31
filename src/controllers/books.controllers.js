@@ -1,4 +1,5 @@
 import {deleteBookById, deleteReviewById, insertBook, insertReview, putBookById, readFile, selectAllBooks, selectBookById, selectReviewsByBookId, updateBookById, writeFile} from '../models/books.models.js';
+import { fetchBookDetails } from '../services/openlibrary.service.js';
 
 export async function getBooks(req, res) {
     const author = req.query.author;
@@ -89,4 +90,23 @@ export async function deleteReview(req, res) {
     res.status(204).json({data: {}});
 }
 
-//GET or POST external API
+//GET /api/books/:id/details
+//Returns: First publish year (docs.first_publish_year), number of editions, cover image URL
+export async function getBookDetails(req, res) {
+    const id = req.params.id;
+    const book = await selectBookById(id);
+    if (!book) {
+        return res.status(404).json({error: {status: 404, message: "Book not found"}});
+    }
+    const fetch = await fetchBookDetails(book.title);
+    if (!fetch.docs || fetch.docs.length === 0) {
+        return res.status(404).json({error: {status: 404, message: "Details not found"}});
+    }
+
+    const details = {
+        publishYear: fetch.docs[0].first_publish_year,
+        numberOfEditions: fetch.docs[0].edition_count,
+        coverImageURL: "https://covers.openlibrary.org/b/id/" + fetch.docs[0].cover_i + "-S.jpg",
+    }
+    res.json({data: details});
+}
